@@ -7,8 +7,7 @@ import Link from "next/link";
 
 import CountUp from "react-countup";
 
-// ===== Hardcoded Agenda Data (RE PAX India 2026) =====
-// ===== Hardcoded Agenda Data (RE PAX India 2026) =====
+// ===== Hardcoded Agenda Data (Renewable Energy Conference 2026 – Raipur) =====
 
 const agenda = [
   {
@@ -28,30 +27,21 @@ const agenda = [
   {
     time: "11:00 AM - 11:45 AM",
     type: "Session 1",
-    title: "Solar Manufacturing & EPC – Building India’s Solar Leadership",
+    title:
+      "Solar Energy – Expanding Adoption, Strengthening Manufacturing & Unlocking Investment",
     points: [
-      "India’s Solar Manufacturing Growth & Domestic Supply Chain",
-      "PM Surya Ghar & PM-KUSUM: Accelerating Rooftop Solar Adoption & Agricultural Solarisation",
-      "ALMM, DCR & Policy Framework for Domestic Manufacturing",
-      "Role of EPC in Scaling Utility-Scale & Rooftop Solar Projects",
-      "Technology Advancements, Cost Competitiveness & Future Manufacturing Opportunities",
+      "PM-KUSUM & PM Surya Ghar: Policy Framework, Implementation Progress and Future Opportunities",
+      "Scaling Solar Adoption Across Residential, Commercial, Industrial and Agricultural Sectors",
+      "Open Access, Captive Power & C&I Renewable Energy Solutions",
+      "Chhattisgarh’s Solar Energy Policy: Incentives, Regulatory Framework and Project Development Opportunities",
+      "Strengthening Domestic Solar Manufacturing: Cells, Modules and Supply Chain Development",
+      "Technological Advancements, Manufacturing Capabilities and India’s Global Solar Competitiveness",
+      "Investment Opportunities, Project Financing and Innovative Business Models for Solar Development",
     ],
   },
 
   {
-    time: "11:50 AM - 12:00 PM",
-    type: "Presentation",
-    title: "Presentation",
-  },
-
-  {
-    time: "12:05 PM - 12:15 PM",
-    type: "Presentation",
-    title: "Presentation II",
-  },
-
-  {
-    time: "12:15 PM - 12:30 PM",
+    time: "11:45 AM - 12:30 PM",
     type: "Break",
     title: "Networking Tea & Coffee Break",
   },
@@ -59,36 +49,27 @@ const agenda = [
   {
     time: "12:30 PM - 01:15 PM",
     type: "Session 2",
-    title: "Energy Storage – Enabling a Reliable Renewable Future",
+    title:
+      "Energy Storage & Next-Generation Solutions – Enabling a Flexible and Reliable Energy Future",
     points: [
-      "PM-KUSUM: Accelerating Agricultural Solarisation & Decentralised Renewable Energy",
-      "Growing Role of BESS in Renewable Energy Integration & Grid Stability",
-      "Emerging Storage Technologies & Manufacturing Opportunities",
-      "BESS Policy, Financing & Investment Landscape",
-      "Energy Storage for C&I, EVs & Other Emerging Applications",
+      "Battery Energy Storage Systems (BESS): Market Growth, Applications and Deployment Opportunities",
+      "Integrating Renewable Energy with Grid-Scale Storage for Grid Stability and Reliability",
+      "Hybrid Renewable Energy Solutions: Combining Solar, Wind and Energy Storage",
+      "Energy Storage Opportunities for Commercial, Industrial and Captive Power Consumers",
+      "Pumped Hydro Storage and Long-Duration Energy Storage: Emerging Opportunities in Chhattisgarh",
+      "Green Hydrogen: Potential Applications in Steel, Mining and Energy-Intensive Industries",
+      "Policy Support, Financing Models and Investment Opportunities in India’s Energy Storage Ecosystem",
     ],
   },
 
   {
     time: "01:15 PM - 01:30 PM",
     type: "Presentation",
-    title: "Presentation",
+    title: "Corporate Video & Presentation",
   },
 
   {
-    time: "01:30 PM - 01:45 PM",
-    type: "Presentation",
-    title: "Presentation",
-  },
-
-  {
-    time: "01:45 PM - 02:00 PM",
-    type: "Presentation",
-    title: "Presentation",
-  },
-
-  {
-    time: "02:00 PM - 02:30 PM",
+    time: "01:30 PM - 02:30 PM",
     type: "Lunch",
     title: "Networking Lunch",
   },
@@ -189,6 +170,13 @@ export default function AgendaPage() {
           </FadeUp>
         </div>
       </section>
+
+
+
+
+
+
+
 
       {/* Timeline */}
 
@@ -441,6 +429,11 @@ export default function AgendaPage() {
         </div>
       </section>
 
+
+
+
+
+
       {/* Stats */}
 
       <section className="py-24 bg-[#174d6d]">
@@ -503,6 +496,16 @@ export default function AgendaPage() {
           </div>
         </div>
       </section>
+
+
+
+
+
+
+
+
+
+
 
       {/* CTA */}
 
