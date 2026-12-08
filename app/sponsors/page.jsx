@@ -1,1074 +1,238 @@
+
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { getSponsors } from "../services/SponsorApi";
-import Link from "next/link";
+import {
+  Eye,
+  Trophy,
+  Rocket,
+  Users,
+  Target,
+  Handshake,
+  Landmark,
+  HeartHandshake,
+  Lightbulb,
+  ShieldCheck,
+  ArrowUpRight,
+} from "lucide-react";
 
-export default function SponsorsPage() {
-  const [sponsors, setSponsors] = useState([]);
+import SponsorHero from "@/components/sponsors/SponsorHero";
+import SponsorAudience from "@/components/sponsors/SponsorAudience";
+import SponsorPackages from "@/components/sponsors/SponsorPackages";
+import SponsorOpportunities from "@/components/sponsors/SponsorOpportunities";
+import SponsorAdvantages from "@/components/sponsors/SponsorAdvantages";
+import SponsorPartners from "@/components/sponsors/SponsorPartners";
 
-  useEffect(() => {
-    fetchSponsors();
-  }, []);
+// SPONSOR BENEFITS DATA
+const sponsorBenefits = [
+  {
+    title: "Increase Brand Visibility",
+    description: "Put your brand in the spotlight across the renewable energy industry.",
+    icon: Eye,
+  },
+  {
+    title: "Industry Leadership",
+    description: "Position your company as a trusted leader in the clean energy sector.",
+    icon: Trophy,
+  },
+  {
+    title: "Launch New Products",
+    description: "Introduce your latest products, services and innovations.",
+    icon: Rocket,
+  },
+  {
+    title: "Connect with Decision-Makers",
+    description: "Build valuable connections with influential industry professionals.",
+    icon: Users,
+  },
+  {
+    title: "Generate Business Leads",
+    description: "Discover new opportunities and connect with potential customers.",
+    icon: Target,
+  },
+  {
+    title: "Strategic Partnerships",
+    description: "Create meaningful collaborations and long-term business relationships.",
+    icon: Handshake,
+  },
+  {
+    title: "Government Engagement",
+    description: "Interact with policymakers and key government representatives.",
+    icon: Landmark,
+  },
+  {
+    title: "Customer Relationships",
+    description: "Strengthen existing relationships and build lasting trust.",
+    icon: HeartHandshake,
+  },
+  {
+    title: "Showcase Innovation",
+    description: "Present your technology and solutions to a focused industry audience.",
+    icon: Lightbulb,
+  },
+  {
+    title: "Corporate Reputation",
+    description: "Enhance brand credibility and establish a strong market presence.",
+    icon: ShieldCheck,
+  },
+];
 
-  const fetchSponsors = async () => {
-    const response = await getSponsors();
-
-    if (response.success) {
-      setSponsors(response.data);
-    }
-  };
-
-  const benefits = [
-    {
-      icon: "🌍",
-      title: "Brand Visibility",
-      desc: "Showcase your brand to industry leaders and decision makers.",
-    },
-    {
-      icon: "🤝",
-      title: "Industry Networking",
-      desc: "Connect with investors, policymakers and energy experts.",
-    },
-    {
-      icon: "📈",
-      title: "Business Growth",
-      desc: "Unlock partnerships and future business opportunities.",
-    },
-    {
-      icon: "🚀",
-      title: "Market Exposure",
-      desc: "Position your company at the forefront of innovation.",
-    },
-  ];
-
-  const sponsorBenefits = [
-    "Increase Brand Visibility",
-    "Position Your Company as an Industry Leader",
-    "Launch New Products & Services",
-    "Connect with Key Decision-Makers",
-    "Generate High-Quality Business Leads",
-    "Build Strategic Partnerships",
-    "Engage with Government Officials",
-    "Strengthen Customer Relationships",
-    "Showcase Innovation",
-    "Enhance Corporate Reputation",
-  ];
-
-  const attendeeProfiles = [
-    "Solar Manufacturers",
-    "Module & Cell Manufacturers",
-    "Battery Manufacturers",
-    "Energy Storage Companies",
-    "EPC Contractors",
-    "Renewable Energy Developers",
-    "Government Departments",
-    "Public Sector Undertakings (PSUs)",
-    "Independent Power Producers (IPPs)",
-    "Utilities & DISCOMs",
-    "OEMs",
-    "Technology Providers",
-    "Financial Institutions",
-    "Investors",
-    "Consultants",
-    "Dealers & Distributors",
-    "Installers",
-    "Industrial & Commercial Consumers",
-    "Research Institutions",
-    "Industry Associations",
-  ];
-
-  const sponsorshipPackages = [
-    {
-      tier: "Title Sponsor",
-      description:
-        "Become the headline sponsor of RE-PAX India and receive the highest level of visibility across all event branding, digital promotions, conference materials, stage backdrops, media campaigns, and networking activities.",
-      benefits: [
-        "Exclusive Title Sponsor Recognition",
-        "Premium Logo Placement",
-        "Opening Ceremony Recognition",
-        "Keynote Speaking Opportunity",
-        "Exhibition Space",
-        "VIP Delegate Passes",
-        "Award Presentation Opportunity",
-        "Media Interviews",
-        "Website Feature",
-        "Social Media Promotion",
-        "Branding Across Event Venue",
-      ],
-    },
-    {
-      tier: "Platinum Sponsor",
-      description:
-        "Position your organization among the leading renewable energy companies participating in RE-PAX India.",
-      benefits: [
-        "Premium Branding",
-        "Conference Stage Visibility",
-        "Speaker Opportunity",
-        "Exhibition Booth",
-        "Delegate Passes",
-        "Website Listing",
-        "Networking Access",
-        "Digital Promotion",
-      ],
-    },
-    {
-      tier: "Gold Sponsor",
-      description:
-        "Enhance your market presence and connect directly with industry professionals.",
-      benefits: [
-        "Event Branding",
-        "Exhibition Booth",
-        "Logo Placement",
-        "Delegate Passes",
-        "Digital Promotion",
-        "Networking Opportunities",
-      ],
-    },
-    {
-      tier: "Silver Sponsor",
-      description:
-        "An excellent opportunity for organizations looking to increase visibility while engaging with a targeted renewable energy audience.",
-      benefits: [
-        "Branding Opportunities",
-        "Exhibition Space",
-        "Website Recognition",
-        "Delegate Passes",
-        "Marketing Promotion",
-      ],
-    },
-    {
-      tier: "Associate Sponsor",
-      description:
-        "Build your presence within the renewable energy industry while supporting one of India's leading conferences.",
-      benefits: [
-        "Brand Recognition",
-        "Event Branding",
-        "Delegate Passes",
-        "Website Listing",
-      ],
-    },
-  ];
-
-  const brandingOptions = [
-    "Registration Desk Branding",
-    "Delegate Kit Branding",
-    "Lanyard Branding",
-    "Badge Branding",
-    "Networking Lounge Branding",
-    "Stage Branding",
-    "LED Screen Branding",
-    "Welcome Arch Branding",
-    "Coffee Break Branding",
-    "Lunch Sponsorship",
-    "Gala Dinner Branding",
-    "Awards Ceremony Branding",
-    "Photo Wall Branding",
-    "Direction Signage Branding",
-    "Digital Display Branding",
-  ];
-
-  const partnershipCategories = [
-    "Strategic Partners",
-    "Knowledge Partners",
-    "Industry Partners",
-    "Government Partners",
-    "Media Partners",
-    "Association Partners",
-    "Technology Partners",
-    "Sustainability Partners",
-  ];
-
+// SPONSOR BENEFITS COMPONENT
+function SponsorBenefitsSection() {
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900">
+    <section className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-24">
 
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-cyan-100/60 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-blue-100/60 blur-[100px]" />
 
+      <div className="relative mx-auto max-w-7xl">
 
-      
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-[#174d6d] pt-36 pb-24">
-        {/* Grid Background */}
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: `
-          linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px)
-        `,
-            backgroundSize: "70px 70px",
-          }}
-        />
-
-        <div className="relative mx-auto max-w-6xl px-6 text-center">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="
-          inline-flex
-          items-center
-          rounded-full
-          border
-          border-white/10
-          bg-white/10
-          px-6
-          py-2
-          text-xs
-          font-semibold
-          tracking-[0.2em]
-          text-white
-          backdrop-blur-xl
-        "
-          >
-            SPONSORS & PARTNERS
-          </motion.span>
-
-     <motion.h1
-  initial={{ opacity: 0, y: 40 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{
-    duration: 0.7,
-    delay: 0.1,
-  }}
-  className="
-    mx-auto mt-7
-    max-w-4xl
-    text-center
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    lg:text-5xl
-    font-bold
-    leading-[1.15]
-    tracking-tight
-  "
->
-  <span className="block text-white">
-    Partner with India's Premier
-  </span>
-
-  <span className="mt-1 block text-orange-400">
-    Renewable Energy Conference
-  </span>
-</motion.h1>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.18,
-            }}
-            className="mt-6 text-2xl font-semibold leading-relaxed text-white md:text-3xl"
-          >
-            Showcase Your Brand.
-            <br />
-            <span className="text-orange-300">
-              Connect with Industry Leaders.
+        {/* HEADING */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-14 max-w-4xl text-center"
+        >
+          <div className="mb-5 flex items-center justify-center gap-4">
+            <span className="h-[2px] w-12 bg-red-500" />
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-red-500 sm:text-sm">
+              Why Sponsor
             </span>
-            <br />
-            Drive Business Growth.
-          </motion.h2>
+            <span className="h-[2px] w-12 bg-red-500" />
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.25,
-            }}
-            className="mx-auto mt-8 max-w-4xl text-lg leading-9 text-slate-300"
-          >
-            RE-PAX India offers a unique opportunity for organizations to
-            position themselves at the forefront of India's rapidly growing
-            renewable energy sector. As a sponsor or partner, your brand will
-            gain direct exposure to senior decision-makers, government
-            representatives, investors, developers, EPC contractors,
-            manufacturers, technology providers, and industry influencers from
-            across the country.
-          </motion.p>
-        </div>
-      </section>
+          <h2 className="text-3xl font-bold leading-tight text-slate-900 sm:text-4xl md:text-5xl">
+            Why Sponsor
+            <span className="mt-2 block text-[#174d6d]">
+              RE-PAX India 2026?
+            </span>
+          </h2>
 
+          <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-gradient-to-r from-cyan-400 to-[#174d6d]" />
 
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-slate-600">
+            Sponsoring RE-PAX India places your brand at the center of India's
+            fastest-growing renewable energy ecosystem. Build strategic
+            partnerships, engage with key decision-makers, generate quality
+            business leads, and position your organization as an industry
+            leader among professionals, investors, policymakers and innovators.
+          </p>
+        </motion.div>
 
+        {/* BENEFIT CARDS */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
 
+          {sponsorBenefits.map((benefit, index) => {
+            const Icon = benefit.icon;
 
-
-
-      {/* ================= WHY SPONSOR ================= */}
-      <section className="relative overflow-hidden bg-white py-28">
-        {/* Top Decoration */}
-        <div className="absolute left-0 top-0 h-40 w-40 rounded-full bg-cyan-100/30 blur-3xl"></div>
-        <div className="absolute right-0 bottom-0 h-56 w-56 rounded-full bg-sky-100/40 blur-3xl"></div>
-
-        <div className="mx-auto max-w-7xl px-6">
-          {/* Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mb-20 text-center"
-          >
-         <div className="flex items-center justify-center gap-5">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-red-500
-      text-center
-      whitespace-nowrap
-    "
-  >
-    WHY SPONSOR
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-
-        <h2
-  className="
-    mt-5
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-slate-900
-  "
->
-  <span className="block">
-    Why Sponsor
-  </span>
-
-  <span className="mt-2 block text-[#174d6d]">
-    RE-PAX India 2026?
-  </span>
-</h2>
-
-            <div className="mx-auto mt-6 h-1.5 w-28 rounded-full bg-gradient-to-r from-cyan-500 via-[#174d6d] to-cyan-500"></div>
-
-            <p className="mx-auto mt-8 max-w-4xl text-lg leading-9 text-slate-600">
-              Sponsoring RE-PAX India places your brand at the center of India's
-              fastest-growing renewable energy ecosystem. Build strategic
-              partnerships, engage with key decision-makers, generate quality
-              business leads, and position your organization as an industry
-              leader before thousands of professionals, investors, policymakers,
-              and innovators.
-            </p>
-          </motion.div>
-
-          {/* Cards */}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {sponsorBenefits.map((benefit, index) => (
+            return (
               <motion.div
-                key={index}
+                key={benefit.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
                   duration: 0.5,
-                  delay: index * 0.05,
+                  delay: (index % 5) * 0.07,
                 }}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-[1px] shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#174d6d] hover:shadow-2xl"
+                className="group relative h-full transition-transform duration-300 hover:-translate-y-2 hover:scale-[1.04] motion-reduce:transform-none"
               >
-                {/* Hover Background */}
-                <span className="absolute inset-y-0 left-0 w-0 bg-[#174d6d] transition-all duration-500 ease-out group-hover:w-full"></span>
+                <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-500 to-[#174d6d] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-                {/* Content */}
-                <div className="relative z-10 flex h-full items-center gap-5 rounded-2xl bg-white p-6 transition-all duration-500 group-hover:bg-transparent">
-                  {/* Icon */}
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-xl font-bold text-[#174d6d] transition-all duration-500 group-hover:scale-110 group-hover:bg-white group-hover:text-[#174d6d]">
-                    ✓
+                <div className="relative flex min-h-[255px] h-full flex-col overflow-hidden rounded-2xl border border-[#28516b] bg-gradient-to-br from-[#193b50] via-[#102b3d] to-[#071927] p-5 shadow-lg transition-all duration-300 group-hover:border-cyan-300 group-hover:shadow-2xl group-hover:shadow-[#174d6d]/25">
+
+                  <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-cyan-400/0 blur-3xl transition-all duration-500 group-hover:bg-cyan-400/20" />
+
+                  <span className="absolute right-4 top-3 text-4xl font-black text-white/[0.05]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300 transition-all duration-300 group-hover:rotate-[-8deg] group-hover:bg-cyan-300 group-hover:text-[#071927]">
+                    <Icon size={23} strokeWidth={1.8} />
                   </div>
 
-                  {/* Text */}
-                  <p className="text-base font-semibold leading-7 text-slate-700 transition-colors duration-500 group-hover:text-white">
-                    {benefit}
+                  <h3 className="relative text-[15px] font-bold leading-6 text-white transition-colors group-hover:text-cyan-300">
+                    {benefit.title}
+                  </h3>
+
+                  <p className="relative mt-3 flex-1 text-xs leading-[1.8] text-slate-300/75 group-hover:text-white/90">
+                    {benefit.description}
                   </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-
-
-      {/* ======================= ATTENDEE PROFILE ======================= */}
-
-      <section className="relative overflow-hidden bg-[#174d6d] py-28">
-        <div className="absolute right-0 bottom-24 opacity-20">
-          <div className="grid grid-cols-6 gap-2">
-            {[...Array(36)].map((_, i) => (
-              <span key={i} className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
-            ))}
-          </div>
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-6">
-          {/* Heading */}
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mb-16 text-center"
-          >
-          <div className="flex items-center justify-center gap-5">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-white
-      text-center
-      whitespace-nowrap
-    "
-  >
-    Attendee Profile
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-
-          <h2
-  className="
-    mt-5
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-white
-  "
->
-  Who Will You Meet?
-</h2>
-
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-9 text-slate-200">
-              Your brand will engage with professionals representing every
-              segment of the renewable energy industry.
-            </p>
-
-            <div className="mx-auto mt-8 h-1 w-28 rounded-full bg-orange-500"></div>
-          </motion.div>
-
-          {/* Cards */}
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {attendeeProfiles.map((profile, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.45,
-                  delay: index * 0.03,
-                }}
-                className="group cursor-pointer"
-              >
-                <div
-                  className="
-              flex
-              h-[76px]
-              items-center
-              justify-center
-              rounded-2xl
-              border
-              border-slate-200
-              bg-white
-              px-5
-              text-center
-              shadow-sm
-              transition-all
-              duration-300
-              hover:-translate-y-2
-              hover:border-cyan-300
-              hover:bg-gradient-to-r
-              hover:from-[#0f4263]
-              hover:to-[#1b6a95]
-              hover:shadow-2xl
-            "
-                >
-                  <span className="text-[16px] font-semibold text-slate-700 transition group-hover:text-white">
-                    {profile}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-
-
-
-
-
-
-      {/* EXHIBITION & BRANDING */}
-      <section className="py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-12 lg:grid-cols-2">
-            {/* Exhibition */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-8"
-            >
-<div className="flex items-center justify-start gap-5 max-sm:justify-center">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-red-500
-      whitespace-nowrap
-    "
-  >
-    EXHIBITION
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-             <h3
-  className="
-    mt-4
-    font-serif
-    text-xl
-    sm:text-2xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-slate-900
-  "
->
-  Exhibition Opportunities
-</h3>
-              <p className="mt-3 text-slate-600">
-                Showcase your latest products, technologies, and solutions to a
-                highly engaged audience of renewable energy professionals. The
-                exhibition area is designed to encourage interaction between
-                exhibitors and visitors, helping companies generate quality
-                leads and establish valuable business relationships.
-              </p>
-              <h4 className="mt-6 font-semibold text-slate-900">
-                Why Exhibit?
-              </h4>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {[
-                  "Launch New Products",
-                  "Meet Qualified Buyers",
-                  "Generate Business Leads",
-                  "Demonstrate Live Solutions",
-                  "Strengthen Brand Presence",
-                  "Connect with Distributors",
-                  "Expand into New Markets",
-                  "Build Customer Relationships",
-                ].map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2 text-sm text-slate-600"
-                  >
-                    <span className="text-[#174d6d]">✓</span>
-                    {item}
+                  <div className="relative mt-5 flex items-center justify-between border-t border-white/10 pt-3">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-cyan-300/70">
+                      RE-PAX INDIA 2026
+                    </span>
+                    <ArrowUpRight
+                      size={17}
+                      className="text-cyan-300/60 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
                   </div>
-                ))}
-              </div>
-            </motion.div>
 
-            {/* Branding */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-8"
-            >
-             <div className="flex items-center justify-start gap-5 max-sm:justify-center">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-red-500
-      whitespace-nowrap
-    "
-  >
-    BRANDING
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-            <h3
-  className="
-    mt-4
-    font-serif
-    text-xl
-    sm:text-2xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-slate-900
-  "
->
-  Branding Opportunities
-</h3>
-              <p className="mt-3 text-slate-600">
-                In addition to sponsorship packages, RE-PAX India offers
-                multiple branding options to maximize your visibility throughout
-                the event.
-              </p>
-              <h4 className="mt-6 font-semibold text-slate-900">
-                Available Branding Options:
-              </h4>
-              <div className="mt-3 grid grid-cols-1 gap-1.5">
-                {brandingOptions.map((option, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2 text-sm text-slate-600"
-                  >
-                    <span className="text-orange-500">◆</span>
-                    {option}
-                  </div>
-                ))}
-              </div>
-              <p className="mt-4 text-sm text-slate-500 italic">
-                Customized branding solutions are also available to meet your
-                marketing objectives.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-
-
-
-
-
-
-
-
-
-
-      {/* BENEFITS BEYOND EVENT */}
-      <section className="py-24 bg-[#174d6d]">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="flex items-center justify-center gap-5">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-white
-      text-center
-      whitespace-nowrap
-    "
-  >
-    BEYOND THE EVENT
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-        <h2
-  className="
-    mt-5
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-white
-  "
->
-  Benefits Beyond the Event
-</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">
-              Your partnership with RE-PAX India extends beyond the conference
-              day. Sponsors benefit from:
-            </p>
-            <div className="mx-auto mt-6 h-1 w-24 rounded-full bg-orange-400" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4"
-          >
-            {[
-              "Pre-Event Marketing Campaigns",
-              "Social Media Promotions",
-              "Email Marketing Campaigns",
-              "Website Exposure",
-              "Media Coverage",
-              "Post-Event Reports",
-              "Photo & Video Highlights",
-              "Long-Term Brand Association",
-              "Industry Recognition",
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-white/10 bg-white/5 p-4 text-white backdrop-blur-sm hover:bg-white/10 transition-all"
-              >
-                <span className="text-sm">{item}</span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-
-
-      
-
-      {/* WHY LEADING BRANDS CHOOSE RE-PAX */}
-      <section className="py-24 bg-slate-50">
-        <div className="mx-auto max-w-7xl px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mb-16 text-center"
-          >
-            <div className="flex items-center justify-center gap-5">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-red-500
-      text-center
-      whitespace-nowrap
-    "
-  >
-    WHY LEADING BRANDS CHOOSE RE-PAX
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-
-          <h2
-  className="
-    mt-5
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-slate-900
-  "
->
-  Why Leading Brands Choose RE-PAX
-</h2>
-
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-              Organizations choose RE-PAX India because it delivers measurable
-              business value, strategic networking opportunities and unmatched
-              industry exposure.
-            </p>
-          </motion.div>
-
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "Direct Access to Decision Makers",
-                desc: "Meet policymakers, CXOs, investors and renewable energy leaders under one roof.",
-              },
-              {
-                title: "Business Networking",
-                desc: "Build valuable partnerships with EPC companies, manufacturers and technology providers.",
-              },
-              {
-                title: "Targeted Industry Audience",
-                desc: "Engage directly with professionals actively seeking renewable energy solutions.",
-              },
-              {
-                title: "Enhanced Brand Visibility",
-                desc: "Increase brand awareness before thousands of qualified industry professionals.",
-              },
-              {
-                title: "Strong Media Presence",
-                desc: "Receive extensive visibility through Renewable Mirror and industry media channels.",
-              },
-              {
-                title: "Excellent ROI",
-                desc: "Generate qualified leads, business opportunities and long-term partnerships.",
-              },
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                whileHover={{ y: -8 }}
-                className="
-            group
-            relative
-            overflow-hidden
-            rounded-[28px]
-            bg-[#1F5678]
-            p-8
-            shadow-xl
-            transition-all
-            duration-300
-            hover:-translate-y-2
-            hover:shadow-[0_20px_45px_rgba(31,86,120,0.35)]
-          "
-              >
-                {/* Orange Line */}
-                <div className="mb-6 h-1 w-14 rounded-full bg-orange-500 transition-all duration-300 group-hover:w-24" />
-
-                <h3 className="text-2xl font-bold leading-tight text-white">
-                  {item.title}
-                </h3>
-
-                <p className="mt-5 leading-8 text-slate-300">{item.desc}</p>
-
-                <div className="mt-8 flex items-center gap-2 text-orange-400 font-semibold">
-                  <span>Discover More</span>
-
-                  <span className="transition-transform duration-300 group-hover:translate-x-2">
-                    →
-                  </span>
                 </div>
-
-                {/* Hover Glow */}
-                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-orange-500/10 blur-3xl opacity-0 transition-all duration-500 group-hover:opacity-100" />
               </motion.div>
-            ))}
-          </div>
+            );
+          })}
+
         </div>
-      </section>
 
-
-
-
-      {/* PARTNERS CATEGORIES */}
-      <section className="py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-        <div className="flex items-center justify-center gap-5">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-red-500
-      text-center
-      whitespace-nowrap
-    "
-  >
-    OUR PARTNERS
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-          <h2
-  className="
-    mt-5
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-slate-900
-  "
->
-  Partnership Categories
-</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
-              We proudly collaborate with organizations that share our vision of
-              advancing India's renewable energy ecosystem.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mt-12 flex flex-wrap justify-center gap-4"
-          >
-            {partnershipCategories.map((category, index) => (
-              <div
-                key={index}
-                className="rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-sm font-medium text-slate-700 hover:border-[#174d6d]/30 hover:bg-[#174d6d]/5 transition-all"
-              >
-                {category}
-              </div>
-            ))}
-          </motion.div>
+        {/* BOTTOM TEXT */}
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-3 text-center">
+          <span className="text-sm font-semibold text-[#174d6d]">Connect.</span>
+          <span className="h-1 w-1 rounded-full bg-cyan-500" />
+          <span className="text-sm font-semibold text-[#174d6d]">Collaborate.</span>
+          <span className="h-1 w-1 rounded-full bg-cyan-500" />
+          <span className="text-sm font-semibold text-[#174d6d]">Innovate.</span>
+          <span className="h-1 w-1 rounded-full bg-cyan-500" />
+          <span className="text-sm font-bold text-cyan-600">
+            Grow with RE-PAX India.
+          </span>
         </div>
-      </section>
+
+      </div>
+    </section>
+  );
+}
+
+// PAGE DATA
+const brandingOptions = [
+  "Conference Bags",
+  "Lanyards & Badges",
+  "Registration Desk Branding",
+  "Stage Backdrop",
+  "Digital Screen Ads",
+  "Venue Banners & Standees",
+  "Networking Lounge Branding",
+];
 
 
 
 
-      {/* CTA - Become a Sponsor */}
-      <section className="py-24 bg-slate-50">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="relative overflow-hidden rounded-[40px] bg-[#174d6d] px-8 py-16 text-center text-white shadow-[0_25px_60px_rgba(15,23,42,0.15)]">
-            {/* Grid Background */}
-            <div
-              className="absolute inset-0 opacity-[0.05]"
-              style={{
-                backgroundImage: `
-              linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px)
-            `,
-                backgroundSize: "60px 60px",
-              }}
-            />
 
-      
 
-            <div className="relative">
-          <div className="flex items-center justify-center gap-5">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
 
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-white
-      text-center
-      whitespace-nowrap
-    "
-  >
-    RE PAX INDIA 2026
-  </span>
 
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
 
-           <h2
-  className="
-    mt-5
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    font-bold
-    leading-tight
-    tracking-tight
-  "
->
-  Become a Sponsor
-</h2>
 
-              <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-                Ready to elevate your brand and connect with the leaders shaping
-                India's renewable energy future?
-                <br />
-                <br />
-                Join RE-PAX India as a sponsor or partner and unlock
-                unparalleled opportunities for business growth, networking, and
-                industry recognition. Our team will work with you to create a
-                customized sponsorship package that aligns with your marketing
-                goals and delivers maximum value.
-              </p>
+// SPONSORS PAGE
+export default function SponsorsPage() {
+  return (
+    <main className="min-h-screen bg-[#f8fafc] text-slate-900">
+      <SponsorHero />
 
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link href="/contact">
-                  <button className="rounded-xl bg-orange-500 px-8 py-4 font-semibold text-white shadow-[0_10px_30px_rgba(249,115,22,0.35)] transition-all duration-300 hover:-translate-y-1 hover:scale-105 cursor-pointer">
-                    Become a Sponsor
-                  </button>
-                </Link>
+      <SponsorBenefitsSection />
 
-                <a
-                  href="/brochure/RE-PAX%20%40.pdf"
-                  download
-                  className="rounded-xl border border-white/30 bg-white/10 px-8 py-4 font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 cursor-pointer inline-flex items-center justify-center"
-                >
-                  Download Sponsorship Brochure
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SponsorAudience />
+
+      <SponsorPackages />
+
+      <SponsorOpportunities brandingOptions={brandingOptions} />
+
+      <SponsorAdvantages />
+
+      <SponsorPartners />
     </main>
   );
 }

@@ -86,7 +86,7 @@ export default function Footer() {
 
               <div className="flex items-start gap-3">
                 <span>📞</span>
-                <span className="text-xs">+91 9899072636, 9818575520</span>
+                <span className="text-xs">+91 9899072636, 7428693331</span>
               </div>
 
               <div className="flex items-start gap-3">
