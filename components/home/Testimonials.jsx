@@ -1,149 +1,165 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
+/* -------------------------------- Content --------------------------------- */
 const testimonials = [
   {
     name: "Rahul Sharma",
     company: "Tata Power",
-    image: "https://i.pravatar.cc/150?img=11",
     text: "Excellent platform for networking and discovering renewable energy opportunities. The event brought together key stakeholders from across the industry.",
   },
   {
     name: "Priya Mehta",
     company: "Adani Green",
-    image: "https://i.pravatar.cc/150?img=32",
     text: "One of the most impactful sustainability events with high-quality speakers, valuable discussions and meaningful partnerships.",
   },
   {
     name: "Amit Verma",
     company: "NTPC",
-    image: "https://i.pravatar.cc/150?img=15",
     text: "Great discussions, meaningful connections and industry insights. A must-attend event for professionals in the renewable energy sector.",
   },
 ];
 
+const initials = (name) =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2);
+
+/* ------------------------------ Testimonial card -------------------------- */
+function TestimonialCard({ item, className = "" }) {
+  const reduce = useReducedMotion();
+  const ref = useRef(null);
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+
+  const spring = { stiffness: 160, damping: 20, mass: 0.7 };
+  const sx = useSpring(mx, spring);
+  const sy = useSpring(my, spring);
+
+  const rotateX = useTransform(sy, [0, 1], [6, -6]);
+  const rotateY = useTransform(sx, [0, 1], [-7, 7]);
+
+  const onMove = (e) => {
+    if (reduce || e.pointerType !== "mouse" || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width);
+    my.set((e.clientY - r.top) / r.height);
+  };
+
+  return (
+    <div className={`[perspective:1200px] ${className}`}>
+      <motion.div
+        ref={ref}
+        onPointerMove={onMove}
+        onPointerLeave={() => {
+          mx.set(0.5);
+          my.set(0.5);
+        }}
+        style={{
+          rotateX: reduce ? 0 : rotateX,
+          rotateY: reduce ? 0 : rotateY,
+          transformStyle: "preserve-3d",
+        }}
+        className="group relative h-full"
+      >
+        {/* White face: solid gold border, thin inner frame */}
+        <div className="absolute inset-0 rounded-[28px] border-[1.5px] border-[#E6B94A]/70 bg-white shadow-[0_30px_60px_-25px_rgba(0,0,0,0.65)] transition-all duration-500 group-hover:border-orange-500 group-hover:shadow-[0_45px_90px_-25px_rgba(249,115,22,0.5)]">
+          <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#0B3A63]/10 transition-colors duration-500 group-hover:border-orange-500/30" />
+        </div>
+
+        {/* Content layers */}
+        <div
+          className="relative flex h-full flex-col p-9 sm:p-10"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          <div
+            style={{ transform: "translateZ(40px)" }}
+            className="h-[3px] w-12 rounded-full bg-orange-500 transition-all duration-500 group-hover:w-20"
+          />
+
+          <p
+            style={{ transform: "translateZ(30px)" }}
+            className="mt-7 font-serif text-[17px] leading-8 text-slate-700"
+          >
+            &ldquo;{item.text}&rdquo;
+          </p>
+
+          <div
+            style={{ transform: "translateZ(45px)" }}
+            className="mt-auto flex items-center gap-4 border-t border-slate-200 pt-6"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0B3A63] text-sm font-semibold text-white ring-2 ring-[#E6B94A] ring-offset-2 ring-offset-white">
+              {initials(item.name)}
+            </span>
+            <div className="min-w-0">
+              <h4 className="font-poppins font-bold text-[#0B3A63]">
+                {item.name}
+              </h4>
+              <p className="mt-1 inline-block rounded-full bg-orange-50 px-3 py-0.5 font-poppins text-xs font-medium text-orange-600">
+                {item.company}
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* --------------------------------- Section -------------------------------- */
 export default function Testimonials() {
   return (
-    <section className="relative py-24 overflow-hidden bg-[#0B3A63]">
+    <section className="relative overflow-hidden bg-[#0B3A63] py-24">
       {/* Background Effect */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0B3A63] via-[#114D7E] to-[#0B3A63]" />
+      <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl" />
+      <div className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-orange-500/5 blur-3xl" />
 
-      <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl" />
-
-      <div className="relative container mx-auto px-4 lg:px-8">
+      <div className="container relative mx-auto px-4 lg:px-8">
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 70 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="mb-16 text-center"
         >
-         <div className="flex items-center justify-center gap-5">
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-
-  <span
-    className="
-      font-poppins
-      text-xs
-      sm:text-sm
-      md:text-base
-      font-medium
-      uppercase
-      tracking-[0.18em]
-      text-white-500
-      text-center
-      whitespace-nowrap
-    "
-  >
-    Testimonials
-  </span>
-
-  <span className="h-[2px] w-12 bg-red-500 sm:w-20" />
-</div>
-
-       <h2
-  className="
-    mt-5
-    font-serif
-    text-2xl
-    sm:text-3xl
-    md:text-4xl
-    font-bold
-    leading-tight
-    tracking-tight
-    text-white
-  "
->
-  What Industry Leaders Say
-</h2>
-
-          <p className="mt-5 text-slate-300 max-w-2xl mx-auto">
+          <h2 className="font-serif text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            What Industry Leaders Say
+          </h2>
+          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-orange-500" />
+          <p className="mx-auto mt-6 max-w-2xl font-poppins text-sm leading-7 text-slate-300 sm:text-base">
             Hear from delegates, sponsors and industry leaders who have
-            experienced the impact of RE PAX India.
+            experienced the impact of RE-PAX India.
           </p>
         </motion.div>
 
-        {/* Cards */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Cards: the middle one sits higher for a staggered look */}
+        <div className="mx-auto grid max-w-6xl items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((item, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 70 }}
+              key={item.name}
+              initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{
                 delay: index * 0.15,
-                duration: 0.7,
+                duration: 0.8,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className="
-                group
-                relative
-                bg-white/5
-                backdrop-blur-xl
-                border
-                border-white/10
-                rounded-[32px]
-                p-8
-                hover:border-orange-400
-                hover:-translate-y-3
-                hover:shadow-[0_20px_50px_rgba(255,138,0,0.15)]
-                transition-all
-                duration-500
-              "
+              className={index === 1 ? "lg:-mt-6 lg:mb-6" : ""}
             >
-              {/* Quote Icon */}
-              <div className="mb-6">
-                <div className="h-14 w-14 rounded-2xl bg-orange-500 flex items-center justify-center">
-                  <Quote className="text-white" size={24} />
-                </div>
-              </div>
-
-              {/* Text */}
-              <p className="text-slate-300 leading-8 text-[15px]">
-                "{item.text}"
-              </p>
-
-              {/* User */}
-              <div className="flex items-center gap-4 mt-8 pt-6 border-t border-white/10">
-              
-
-                <div>
-                  <h4 className="font-bold text-white">
-                    {item.name}
-                  </h4>
-
-                  <p className="text-sm text-orange-300">
-                    {item.company}
-                  </p>
-                </div>
-              </div>
-
-              {/* Hover Glow */}
-              <div className="absolute inset-0 rounded-[32px] opacity-0 group-hover:opacity-100 bg-gradient-to-r from-orange-500/5 to-transparent transition duration-500" />
+              <TestimonialCard item={item} className="h-full" />
             </motion.div>
           ))}
         </div>
