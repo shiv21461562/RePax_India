@@ -160,9 +160,9 @@ export default function AgendaSchedule() {
                   <span className="h-[2px] w-10 bg-red-500 sm:w-20" />
                 </div>
 
-                <h2 className="mt-4 font-serif text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:mt-5 sm:text-3xl md:text-4xl">
-                  Event Timeline
-                </h2>
+                <p className="mt-4 font-serif text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:mt-5 sm:text-3xl md:text-4xl">
+                   Raipur Event Timeline
+                </p>
 
                 <p className="mt-3 text-sm text-slate-600 sm:mt-4 sm:text-base">
                   Theme: Powering Chhattisgarh’s Clean Energy Future
